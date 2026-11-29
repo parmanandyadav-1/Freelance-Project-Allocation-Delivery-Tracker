@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: freelance-project-allocation-delivery-tracker
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python http_main.py
+    healthCheckPath: /
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: ALLOCTRACK_DB
+        value: /var/data/alloctrack.db
+    disk:
+      name: alloctrack-data
+      mountPath: /var/data
+      sizeGB: 1
