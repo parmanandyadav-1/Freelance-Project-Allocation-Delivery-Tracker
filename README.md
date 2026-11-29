@@ -106,14 +106,13 @@ venv\Scripts\activate
 **Step 5: Run the application**
 
 ```bash
-python app.py
+python main.py
 ```
 
 **Step 6: Open in your browser**
 
 ```text
-http://127.0.0.1:5000
-```
+http://127.0.0.1:5000 ```
 
 *Note: Ensure all required project files, including the business-logic module (`services.py`) and static assets, are present before running the application.*
 
