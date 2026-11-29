@@ -1,0 +1,1 @@
+"""AllocTrack application package."""
