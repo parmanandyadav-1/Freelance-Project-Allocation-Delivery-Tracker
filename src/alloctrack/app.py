@@ -1,4 +1,4 @@
-﻿from dataclasses import asdict
+from dataclasses import asdict
 import html
 from datetime import datetime, date, timedelta
 from http.server import ThreadingHTTPServer
@@ -695,10 +695,15 @@ configure_renderers({
 })
 
 
-def run_server(port=5000):
+def run_server(port=None, host=None):
+    """Start the standalone HTTP app using the hosting provider's address."""
+    import os
+
+    port = int(port or os.environ.get("PORT", 5000))
+    host = host or os.environ.get("HOST", "0.0.0.0")
     init_db(seed=True)
-    server = ThreadingHTTPServer(("127.0.0.1", port), AllocTrackHandler)
-    print(f"Freelance Project Allocation & Delivery Tracker running at http://127.0.0.1:{port}")
+    server = ThreadingHTTPServer((host, port), AllocTrackHandler)
+    print(f"Freelance Project Allocation & Delivery Tracker running at http://{host}:{port}")
     server.serve_forever()
 
 
